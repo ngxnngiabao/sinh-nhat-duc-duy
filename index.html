@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 CHỜ ĐÓN SIÊU PHẨM ĐỨC DUY RA ĐỜI 🔥</title>
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* CẤU HÌNH CHUNG - STYLE "VÔ VĂN HÓA" */
+        :root {
+            --neon-border: #00ff00;
+        }
+        body {
+            background: linear-gradient(45deg, #1a1a1a, #36393f, #000000);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* Hiệu ứng rung lắc khi nhận quà */
+        .shake-hard {
+            animation: shake 0.5s cubic-bezier(.36,.07,.19,.97) both infinite;
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            perspective: 1000px;
+        }
+
+        /* FONT CHỮ CRINGE */
+        .cringe-font {
+            font-family: 'Comic Sans MS', 'Comic Neue', cursive, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* GLASSMORPHISM BOX - HỘP KÍNH MỜ RGB */
+        .glass-box {
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 3px solid transparent;
+            animation: borderRGB 3s linear infinite;
+            padding: 30px;
+        }
+
+        /* PHẦN ĐẾM NGƯỢC */
+        #countdown-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px #ff00cc, -2px -2px 0px #00ffff;
+        }
+
+        .timer-box {
+            display: flex;
+            gap: 15px;
+            font-size: 3rem;
+            font-weight: 900;
+        }
+
+        .time-unit {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .label {
+            font-size: 0.9rem; color: #b9bbbe; margin-top: 5px; font-weight: normal;
+        }
+
+        /* PHẦN CHÚC MỪNG (ẨN LÚC ĐẦU) */
+        #birthday-container {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            z-index: 10;
+            max-width: 90%;
+        }
+
+        .birthday-text {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: bounce 0.8s infinite alternate;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .message {
+            font-size: 1.3rem;
+            color: #dcddde;
+            margin: 20px 0;
+            line-height: 1.5;
+            text-shadow: 1px 1px 2px black;
+        }
+
+        .discord-avatar {
+            width: 120px; height: 120px;
+            border-radius: 50%;
+            background: url('https://cdn.discordapp.com/embed/avatars/0.png') center/cover; /* Ảnh mặc định discord */
+            display: flex; align-items: center; justify-content: center;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            border: 4px solid #ffcc00;
+            box-shadow: 0 0 50px #ffcc00, inset 0 0 20px #ffcc00;
+            animation: spin 5s linear infinite;
+        }
+
+        /* NÚT BẤM CRINGE */
+        .gift-btn {
+            background: linear-gradient(90deg, #ff00cc, #333399);
+            color: white; border: none;
+            padding: 20px 40px;
+            font-size: 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold; font-family: 'Comic Sans MS', cursive;
+            box-shadow: 0 0 20px #ff00cc;
+            animation: pulse 1s infinite;
+            text-transform: uppercase;
+        }
+
+        .gift-btn:hover {
+            transform: scale(1.05) rotate(-2deg);
+            background: linear-gradient(90deg, #333399, #ff00cc);
+        }
+
+        /* DÒNG CHỮ CHẠY (MARQUEE) - Đỉnh cao phèn */
+        .marquee-container {
+            position: absolute; bottom: 10px; left: 0; width: 100%;
+            background: rgba(0,0,0,0.7); padding: 5px 0;
+            font-family: 'Comic Sans MS', cursive; color: yellow; font-size: 1.2rem;
+        }
+
+        /* Canvas pháo hoa */
+        #confetti-canvas {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 99;
+        }
+
+        /* CÁC ANIMATION "ĐAU MẮT" */
+        @keyframes gradientBG { 0% {background-position: 0% 50%;} 50% {background-position: 100% 50%;} 100% {background-position: 0% 50%;} }
+        @keyframes borderRGB { 0% {border-color: #ff0000; box-shadow: 0 0 20px #ff0000;} 33% {border-color: #00ff00; box-shadow: 0 0 20px #00ff00;} 66% {border-color: #0000ff; box-shadow: 0 0 20px #0000ff;} 100% {border-color: #ff0000; box-shadow: 0 0 20px #ff0000;} }
+        @keyframes bounce { from { transform: scale(1); } to { transform: scale(1.1); } }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 0, 204, 0.7); } 70% { box-shadow: 0 0 0 20px rgba(255, 0, 204, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 0, 204, 0); } }
+        @keyframes shake { 10%, 90% { transform: translate3d(-1px, 0, 0); } 20%, 80% { transform: translate3d(2px, 0, 0); } 30%, 50%, 70% { transform: translate3d(-4px, 0, 0); } 40%, 60% { transform: translate3d(4px, 0, 0); } }
+        
+        /* Hiệu ứng nháy đèn sàn nhảy khi bấm nút */
+        .vinahouse-mode {
+            animation: discoFlash 0.5s infinite !important;
+        }
+        @keyframes discoFlash { 0% {background: red;} 25% {background: blue;} 50% {background: green;} 75% {background: yellow;} 100% {background: purple;} }
+
+        /* Mobile fixes */
+        @media (max-width: 600px) {
+            .timer-box { font-size: 2rem; gap: 10px; }
+            .birthday-text { font-size: 2.2rem; }
+            h1 { font-size: 1.2rem; }
+            .gift-btn { padding: 15px 25px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="countdown-container" class="glass-box">
+        <h1 class="cringe-font">⚠️ CẢNH BÁO: SẮP CÓ EVENT ⚠️<br>Đức Duy sắp già thêm 1 tuổi</h1>
+        <div class="timer-box cringe-font">
+            <div class="time-unit"><span id="hours">00</span><span class="label">Tiếng</span></div>
+            :
+            <div class="time-unit"><span id="minutes">00</span><span class="label">Phút</span></div>
+            :
+            <div class="time-unit"><span id="seconds">00</span><span class="label">Giây</span></div>
+        </div>
+        <p style="margin-top: 20px; color: #fff; font-weight: bold;">Chờ đến 00:00 ngày 20/12/2025 để xem điều kỳ diệu nha thằng cu.</p>
+    </div>
+
+    <div id="birthday-container" class="glass-box">
+        <div class="discord-avatar">🤡</div>
+        <div class="birthday-text cringe-font">CHÚC MỪNG SINH NHẬT<br>THẰNG ĐỆ ĐỨC DUY!</div>
+        <div class="message">
+            Tuổi mới bớt quậy, bớt toxic, chơi game ít lại dùm tao cái.<br>
+            Chúc mày sớm giàu để còn bao anh em đi nhậu. <br>
+            Chúc mày luôn sống hết mình và vui vẻ nhé thằng cu. <br>
+            Gửi ngàn nụ hôn nồng cháy (no homo bro).
+        </div>
+        <button class="gift-btn" onclick="activeChaosMode()">👉 BẤM MẠNH VÀO ĐÂY MÀY 👈</button>
+    </div>
+
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="marquee-container">
+        <marquee scrollamount="10">
+            Hôm nay là sinh nhật Đức Duy - Vui lòng không donate hiện vật, chỉ nhận chuyển khoản - STK: 05758992201 (Ngân hàng TPBank) - Chúc bạn may mắn lần sau - Ai đang đọc dòng này là em bé húi (lêu lêu).
+        </marquee>
+    </div>
+
+    <script>
+        // --- CẤU HÌNH THỜI GIAN ---
+        // Đích đến: 00:00 Ngày 20/12/2025
+        const targetDate = new Date("Dec 20, 2025 00:00:00").getTime();
+
+        const countdownContainer = document.getElementById("countdown-container");
+        const birthdayContainer = document.getElementById("birthday-container");
+        const musicPlayer = document.getElementById("bg-music");
+        const bodyElement = document.body;
+        
+        // Hàm cập nhật đếm ngược
+        const timer = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("hours").innerText = hours < 10 ? "0" + hours : hours;
+            document.getElementById("minutes").innerText = minutes < 10 ? "0" + minutes : minutes;
+            document.getElementById("seconds").innerText = seconds < 10 ? "0" + seconds : seconds;
+
+            // KHI HẾT GIỜ
+            if (distance < 0) {
+                clearInterval(timer);
+                showBirthdayScreen();
+            }
+        }, 1000);
+
+        function showBirthdayScreen() {
+            countdownContainer.style.display = "none";
+            birthdayContainer.style.display = "flex";
+            document.title = "🤡 HPBD ĐỨC DUY 🤡";
+        }
+
+        // HÀM KÍCH HOẠT CHẾ ĐỘ VÔ VĂN HÓA
+        function activeChaosMode() {
+            // 1. Phát nhạc
+            musicPlayer.volume = 0.7;
+            musicPlayer.play().catch(e => console.log("Cần tương tác để phát nhạc"));
+
+            // 2. Bắn pháo hoa điên cuồng
+            celebrate(300);
+
+            // 3. Rung lắc màn hình và nháy đèn
+            bodyElement.classList.add('shake-hard');
+            bodyElement.classList.add('vinahouse-mode');
+
+            // 4. Đổi nút
+            const btn = document.querySelector('.gift-btn');
+            btn.innerText = "QUẨY LÊN ĐÊÊÊÊ !!! 🔊🔊🔊";
+            btn.disabled = true; // Khóa nút lại không cho bấm nữa
+
+            // 5. Sau 3 giây thì dừng rung lắc cho đỡ chóng mặt
+            setTimeout(() => {
+                 bodyElement.classList.remove('shake-hard');
+                 bodyElement.classList.remove('vinahouse-mode');
+                 btn.innerText = "ĐÃ NHẬN QUÀ THÀNH CÔNG (QUÀ LÀ TẤM LÒNG)";
+            }, 4000);
+        }
+
+        // --- CODE PHÁO HOA (Tăng tốc độ và số lượng) ---
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let confetti = [];
+        const colors = ['#ff0000', '#00ff00', '#0000ff', '#ffff00', '#00ffff', '#ff00ff'];
+
+        function celebrate(amount = 150) {
+            for (let i = 0; i < amount; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 8 + 4, // To hơn
+                    d: Math.random() * 10 + 10,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    tilt: Math.floor(Math.random() * 10) - 10,
+                    tiltAngle: 0,
+                    tiltAngleIncremental: (Math.random() * 0.1) + 0.05,
+                    speed: Math.random() * 5 + 5 // Rơi nhanh hơn
+                });
+            }
+        }
+
+        function drawConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < confetti.length; i++) {
+                const p = confetti[i];
+                ctx.beginPath();
+                ctx.lineWidth = p.r / 2;
+                ctx.strokeStyle = p.color;
+                ctx.moveTo(p.x + p.tilt + (p.r / 4), p.y);
+                ctx.lineTo(p.x + p.tilt, p.y + p.tilt + (p.r / 4));
+                ctx.stroke();
+                p.y += p.speed; // Sử dụng tốc độ mới
+                p.tiltAngle += p.tiltAngleIncremental;
+                p.tilt = Math.sin(p.tiltAngle) * 15;
+
+                if (p.y > canvas.height) {
+                    confetti[i] = { ...p, x: Math.random() * canvas.width, y: -20 };
+                }
+            }
+            requestAnimationFrame(drawConfetti);
+        }
+
+        drawConfetti();
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+    </script>
+</body>
+</html>
